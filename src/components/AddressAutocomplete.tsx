@@ -56,8 +56,14 @@ export default function AddressAutocomplete({
   }, [value]);
 
   function choose(r: GeoResult) {
+    // Fill the text first: onChange clears the coordinates, onSelect then sets them.
+    if (!keepText) 
+    { 
+      skipNext.current = true; 
+      onChange(r.label); 
+    }
+    
     onSelect(r);
-    if (!keepText) { skipNext.current = true; onChange(r.label); }
     setOpen(false);
     setItems([]);
   }
