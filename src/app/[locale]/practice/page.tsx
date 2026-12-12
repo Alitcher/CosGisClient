@@ -6,7 +6,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { usePlaceStore } from "@/lib/placesStore";
 import { placeMatches } from "@/lib/search";
-import SubmitSpotDialog from "@/components/SubmitSpotDialog";
+import { Link } from "@/i18n/navigation";
 import SpotCard from "@/components/SpotCard";
 import SearchBox from "@/components/SearchBox";
 import { isPracticeType } from "@/types";
@@ -30,7 +30,7 @@ export default function PracticePage() {
         <h1 className="section-title">{t("title")}</h1>
         <p className="muted" style={{ marginTop: 8, maxWidth: 560 }}>{t("intro")}</p>
         <div className="page-actions">
-          <SubmitSpotDialog className="btn" label={tc("submitPracticeSpot")} purpose="practice" />
+          <Link className="btn" href="/submit?type=spot&purpose=practice">{tc("submitPracticeSpot")}</Link>
         </div>
         <hr className="divider" />
         <div className="search-row">

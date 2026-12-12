@@ -74,7 +74,7 @@ export default function EventsPage() {
         {/* Buttons, a line, the filters, then the search (same order on Spots / Practice) */}
         <div className="page-actions">
           <div className="flex gap-sm">
-            <Link className="btn" href="/events/submit">{tc("submitEvent")}</Link>
+            <Link className="btn" href="/submit">{tc("submitEvent")}</Link>
             <Link className="btn ghost" href="/calendar">{t("calendarView")}</Link>
           </div>
         </div>

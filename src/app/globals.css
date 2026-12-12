@@ -804,9 +804,13 @@ tbody tr:hover { background: var(--surface-2); }
 .transit-unit { font-size: 12px; color: var(--text-2); }
 .thumb-input { display: flex; align-items: center; gap: 10px; }
 .thumb-input input { flex: 1; min-width: 0; }
-/* "Suggest an event" page (events/submit, SubmitEventForm): one narrow column, buttons at the end. */
+/* Submit page (/submit, SubmitPage): Event / Spot tabs, one narrow column, buttons at the end. */
 .submit-shell { max-width: 720px; margin: 0 auto; padding: 30px 22px 40px; }
 .submit-shell .section-title { margin-bottom: 18px; }
+/* Tabs: the chosen one is underlined in the main blue (= selected), the others plain. */
+.submit-tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 2px solid var(--border); }
+.submit-tabs button { flex: 1; padding: 12px 16px; margin-bottom: -2px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-1); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.submit-tabs button.on { color: var(--text-0); border-bottom-color: var(--primary); }
 .submit-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .submit-thanks { font-size: 22px; font-weight: 800; }
 .submit-note { font-size: 14px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); }

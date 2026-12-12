@@ -18,7 +18,7 @@ import { EMPTY_PRICE, priceFields, priceError, type PriceForm } from "@/lib/pric
 import type { City, Country, Lang } from "@/types";
 
 /**
- * The "Suggest an event" form on its own page (/events/submit). Submissions land in the
+ * The "Suggest an event" form, the Event tab of the Submit page (/submit). Submissions land in the
  * pending queue (status: pending) and only appear on the map after an admin approves
  * them in the admin dashboard's Pending tab.
  *
@@ -27,7 +27,7 @@ import type { City, Country, Lang } from "@/types";
  * removed after a successful submit or "Start over".
  *
  * Reads localStorage while rendering, so the page loads it with ssr: false
- * (SubmitEventPage.tsx).
+ * (SubmitPage.tsx).
  */
 type Form = {
   name: string; venue: string; country: Country; city: City; date: string; endDate: string;

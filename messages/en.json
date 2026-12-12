@@ -210,6 +210,13 @@
     "more": "+{count} more",
     "browseHint": "< > to browse past & future months"
   },
+  "Submit": {
+    "title": "Suggest an event or a spot",
+    "tabEvent": "Event",
+    "tabSpot": "Spot",
+    "spotPhoto": "Photo spot",
+    "spotPractice": "Practice place"
+  },
   "SubmitForm": {
     "thanksTitle": "Thanks - it's submitted!",
     "done": "Done",
@@ -394,8 +401,8 @@
     "donateDescription": "Help keep CosOverHere free and ad-free for the cosplay and anime community.",
     "communityTitle": "Local cosplay community meetups",
     "communityDescription": "Regular cosplay cafes, craft workshops and library meetups in Helsinki, Finland, the Nordics and Baltics. Weekly and monthly get-togethers, no contests.",
-    "submitEventTitle": "Suggest an event",
-    "submitEventDescription": "Tell us about an anime convention or cosplay meetup in the Nordics or Baltics. An admin checks it before it goes on the map."
+    "submitTitle": "Suggest an event or a spot",
+    "submitDescription": "Tell us about an anime convention, cosplay meetup, photo spot or practice place in the Nordics or Baltics. An admin checks it before it goes on the map."
   },
   "Community": {
     "title": "Local community",

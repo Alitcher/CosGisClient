@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -59,7 +60,10 @@ export default async function RootLayout({ children, params }: Props) {
         {/* Hands this language's messages to the client components ("use client"). */}
         <NextIntlClientProvider>
           <ThemeSync />
+          {/* .page: full screen height, so the footer sits at the bottom on short pages */}
           <div className="page">{children}</div>
+          {/* Vercel Web Analytics: visitor counts, countries and pages (no cookies). See vercel.com, Analytics tab. */}
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

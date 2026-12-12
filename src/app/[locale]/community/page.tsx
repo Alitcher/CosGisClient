@@ -26,7 +26,7 @@ export default function CommunityPage() {
         <h1 className="section-title">{t("title")}</h1>
         <p className="section-desc muted">{th("communityDesc")}</p>
         <div className="page-actions">
-          <Link className="btn" href="/events/submit?kind=community">{tc("submitMeetup")}</Link>
+          <Link className="btn" href="/submit?kind=community">{tc("submitMeetup")}</Link>
         </div>
         <hr className="divider" />
         <div className="search-row">

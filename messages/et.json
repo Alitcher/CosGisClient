@@ -210,6 +210,13 @@
     "more": "+{count} veel",
     "browseHint": "< > sirvi möödunud ja tulevasi kuid"
   },
+  "Submit": {
+    "title": "Soovita üritust või kohta",
+    "tabEvent": "Üritus",
+    "tabSpot": "Koht",
+    "spotPhoto": "Pildistamiskoht",
+    "spotPractice": "Harjutuskoht"
+  },
   "SubmitForm": {
     "thanksTitle": "Aitäh - saadetud!",
     "done": "Valmis",
@@ -394,8 +401,8 @@
     "donateDescription": "Aita hoida CosOverHere tasuta ja reklaamivabana cosplay- ja animekogukonna jaoks.",
     "communityTitle": "Kohalikud cosplay kogukonna kohtumised",
     "communityDescription": "Regulaarsed cosplay-kohvikud, meisterdamise töötoad ja raamatukogu kohtumised Helsingis, Soomes, Põhjamaades ja Baltikumis. Iganädalased ja igakuised, ilma võistlusteta.",
-    "submitEventTitle": "Soovita üritust",
-    "submitEventDescription": "Räägi meile animekonverentsist või cosplay-kokkusaamisest Põhjamaades või Baltikumis. Administraator kontrollib selle enne kaardile lisamist."
+    "submitTitle": "Soovita üritust või kohta",
+    "submitDescription": "Räägi meile animekonverentsist, cosplay-kokkusaamisest, pildistamiskohast või harjutuskohast Põhjamaades või Baltikumis. Administraator kontrollib selle enne kaardile lisamist."
   },
   "Community": {
     "title": "Kohalik kogukond",

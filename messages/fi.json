@@ -210,6 +210,13 @@
     "more": "+{count} lisää",
     "browseHint": "< > selaa menneitä ja tulevia kuukausia"
   },
+  "Submit": {
+    "title": "Ehdota tapahtumaa tai paikkaa",
+    "tabEvent": "Tapahtuma",
+    "tabSpot": "Paikka",
+    "spotPhoto": "Kuvauspaikka",
+    "spotPractice": "Harjoituspaikka"
+  },
   "SubmitForm": {
     "thanksTitle": "Kiitos - lähetetty!",
     "done": "Valmis",
@@ -394,8 +401,8 @@
     "donateDescription": "Auta pitämään CosOverHere ilmaisena ja mainoksettomana cosplay- ja animeyhteisölle.",
     "communityTitle": "Paikalliset cosplay-yhteisötapaamiset",
     "communityDescription": "Säännölliset cosplay-kahvilat, askartelupajat ja kirjastotapaamiset Helsingissä, Suomessa, Pohjoismaissa ja Baltiassa. Viikoittain ja kuukausittain, ei kilpailuja.",
-    "submitEventTitle": "Ehdota tapahtumaa",
-    "submitEventDescription": "Kerro animeconista tai cosplay-tapaamisesta Pohjoismaissa tai Baltiassa. Ylläpitäjä tarkistaa sen ennen kuin se tulee kartalle."
+    "submitTitle": "Ehdota tapahtumaa tai paikkaa",
+    "submitDescription": "Kerro animeconista, cosplay-tapaamisesta, kuvauspaikasta tai harjoituspaikasta Pohjoismaissa tai Baltiassa. Ylläpitäjä tarkistaa sen ennen kuin se tulee kartalle."
   },
   "Community": {
     "title": "Paikallinen yhteisö",
