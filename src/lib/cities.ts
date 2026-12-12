@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { City, Country } from "@/types";
+import { reverseGeocodeUrl } from "./api";
 
 export type { Country };
 
@@ -171,7 +172,7 @@ function photonCountry(code: string | undefined, state: string | undefined): str
 export type LocationGuess = { country: Country; city?: City } | "unsupported" | "unknown";
 
 /**
- * Which covered country and city a point is in. Asks Photon (free OpenStreetMap
+ * Which covered country and city a point is in. Asks Photon through our server (free OpenStreetMap
  * reverse geocoder, the same service the address search uses). When Photon is
  * down (it's free and rate-limits with 503s), falls back to nearestCity, which
  * only knows the bigger Finnish cities.
@@ -179,7 +180,7 @@ export type LocationGuess = { country: Country; city?: City } | "unsupported" | 
 export async function detectLocation(lng: number, lat: number, signal?: AbortSignal): Promise<LocationGuess> {
   if (!Number.isFinite(lng) || !Number.isFinite(lat)) return "unknown";
   try {
-    const res = await fetch(`https://photon.komoot.io/reverse?lon=${lng}&lat=${lat}&lang=en&limit=1`, { signal });
+    const res = await fetch(reverseGeocodeUrl(lng, lat), { signal }); // our server asks Photon
     if (res.ok) {
       type Props = { countrycode?: string; state?: string; city?: string; town?: string; village?: string };
       const data = (await res.json()) as { features?: { properties?: Props }[] };

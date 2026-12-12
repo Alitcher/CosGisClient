@@ -4,17 +4,18 @@
  * type a venue, address or postal code and pick from a suggestion list instead
  * of entering raw coordinates.
  *
+ * The browser asks our server (/v1/geocode), which asks Photon: Photon refuses
+ * requests sent straight from the live site.
+ *
  * The search is limited to a box around the Nordics and Baltics (otherwise
  * "exhibition center" fills the list with China), results are biased toward the
  * capital of the chosen country (Helsinki by default) and filtered to the
  * countries we cover (COUNTRIES in lib/cities).
  */
 import { COUNTRIES } from "./cities";
+import { geocodeUrl } from "./api";
 import type { Country } from "@/types";
 
-const PHOTON = "https://photon.komoot.io/api/";
-/** minLon,minLat,maxLon,maxLat: Greenland and Iceland in the west to Finland in the east. */
-const BBOX = "-75,53,32,84";
 /** Where to bias results for each country: its capital (lat, lon). */
 const NEAR: Record<Country, [number, number]> = {
   FI: [60.17, 24.94], SE: [59.33, 18.07], NO: [59.91, 10.75], DK: [55.68, 12.57], IS: [64.15, -21.94],
@@ -64,7 +65,7 @@ export async function geocode(query: string, signal?: AbortSignal, country: Coun
   const q = query.trim();
   if (q.length < 2) return [];
   const [lat, lon] = NEAR[country] ?? NEAR.FI;
-  const url = `${PHOTON}?q=${encodeURIComponent(q)}&limit=15&lang=en&bbox=${BBOX}&lat=${lat}&lon=${lon}`;
+  const url = geocodeUrl(q, lat, lon);
   let res: Response;
   try {
     res = await fetch(url, { signal });
