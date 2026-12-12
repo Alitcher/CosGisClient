@@ -804,6 +804,15 @@ tbody tr:hover { background: var(--surface-2); }
 .transit-unit { font-size: 12px; color: var(--text-2); }
 .thumb-input { display: flex; align-items: center; gap: 10px; }
 .thumb-input input { flex: 1; min-width: 0; }
+/* "Suggest an event" page (events/submit, SubmitEventForm): one narrow column, buttons at the end. */
+.submit-shell { max-width: 720px; margin: 0 auto; padding: 30px 22px 40px; }
+.submit-shell .section-title { margin-bottom: 18px; }
+.submit-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.submit-thanks { font-size: 22px; font-weight: 800; }
+.submit-note { font-size: 14px; padding: 10px 14px; border-radius: var(--radius); background: var(--surface-2); }
+.submit-foot { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 18px; border-top: 2px solid var(--border); }
+.submit-foot .btn { flex: 1; justify-content: center; white-space: nowrap; }
+.link-btn { border: 0; padding: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 /* Admin: Translations section (TranslationsEditor) */
 .translations { border: 2px solid var(--border); border-radius: 12px; padding: 10px 14px; }
 .translations summary { cursor: pointer; font-size: 13px; font-weight: 700; }
