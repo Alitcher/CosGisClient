@@ -795,6 +795,15 @@ tbody tr:hover { background: var(--surface-2); }
 .sf-foot { display: flex; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--border); }
 .sf-foot .btn:last-child { flex: 1; }
 @media (max-width: 640px) { .sf-drawer { width: 100%; } .sf-head, .sf-body, .sf-foot { padding-left: 20px; padding-right: 20px; } }
+/* Section filters (SectionFilters.tsx): the row that opens under the Filters pill, in the page.
+   Groups side by side (4 on desktop, 2 on tablet, 1 on phone). Pill filled blue while open. */
+.sf-pill.on { background: var(--primary); color: #fff; }
+.sf-pill.on .sf-count { background: #fff; color: var(--primary); }
+.sf-row { margin: -6px 0 18px; padding: 4px 20px 0; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); }
+.sf-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.sf-row-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; padding: 14px 0 16px; border-top: 1px solid var(--border); margin-top: 6px; }
+@media (max-width: 900px) { .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sf-cols { grid-template-columns: 1fr; } .sf-row { padding: 4px 14px 0; } .sf-row-foot .btn { flex: 1; justify-content: center; } }
 /* Checkbox + text on one line inside a .field (e.g. "All ages"). */
 .field .check-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 14px; margin-bottom: 0; cursor: pointer; }
 .field .check-label input { width: 16px; height: 16px; padding: 0; margin: 0; flex: none; }

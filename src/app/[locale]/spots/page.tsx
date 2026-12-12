@@ -9,6 +9,8 @@ import { placeMatches } from "@/lib/search";
 import { Link } from "@/i18n/navigation";
 import SpotCard from "@/components/SpotCard";
 import SearchBox from "@/components/SearchBox";
+import SectionFilters from "@/components/SectionFilters";
+import { EMPTY_SECTION_FILTER, matchesSection } from "@/lib/sectionFilter";
 import { isPracticeType } from "@/types";
 
 export default function SpotsPage() {
@@ -18,7 +20,11 @@ export default function SpotsPage() {
   const [q, setQ] = useState("");
   // Photo-shoot spots only; dance studios and practice spaces live on /practice.
   const all = usePlaceStore().places.filter((p) => !isPracticeType(p.type));
-  const places = all.filter((p) => placeMatches(p, q));
+  // Same Filters button and row (country / city / age / price) as the home page spots section.
+  const [filter, setFilter] = useState(EMPTY_SECTION_FILTER);
+  // A spot is free unless marked paid (same as the price tag on its card).
+  const filterable = (p: (typeof all)[number]) => ({ ...p, free: p.price !== "paid" });
+  const places = all.filter((p) => matchesSection(filterable(p), filter) && placeMatches(p, q));
 
   return (
     <>
@@ -30,6 +36,7 @@ export default function SpotsPage() {
           <Link className="btn" href="/submit?type=spot">{tc("submitSpot")}</Link>
         </div>
         <hr className="divider" />
+        {all.length > 0 && <SectionFilters value={filter} onChange={setFilter} items={all.map(filterable)} />}
         <div className="search-row">
           <SearchBox value={q} onChange={setQ} placeholder={t("search")} />
         </div>

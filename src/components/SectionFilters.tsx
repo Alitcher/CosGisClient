@@ -8,13 +8,16 @@ import {
   type FilterKey, type Filterable, type SectionFilter,
 } from "@/lib/sectionFilter";
 import Icon from "./Icon";
+import CountryFlag from "./CountryFlag";
+import type { Country } from "@/types";
 
 const CITY_LIMIT = 4; // cities shown before "View more"
 
 /**
- * A home page section's "Filters" button (with the number of picks), the picks as
- * removable chips, and the slide-in Filters panel: Country, City, Age, Price with round
- * checkmarks and a count per option. Choices only apply when "Show N results" is pressed.
+ * A section's "Filters" button (with the number of picks), the picks as removable chips,
+ * and the Filters row that opens right under the button (in the page, no overlay):
+ * Country, City, Age, Price side by side with round checkmarks and a count per option.
+ * Choices only apply when "Show N results" is pressed.
  * Options come from the section's own items, so nothing empty is offered.
  * `end` (e.g. the section's "See all" link) sits at the right end of the same row.
  */
@@ -41,29 +44,29 @@ export default function SectionFilters({ value, onChange, items, end }: { value:
   const results = items.filter((i) => matchesSection(i, draft)).length;
   const picked = activeSectionFilters(value);
 
-  function show() { setDraft(value); setMoreCities(false); setOpen(true); }
+  /** The pill opens and closes the row; opening starts from the applied picks. */
+  function toggleOpen() {
+    if (!open) { setDraft(value); setMoreCities(false); }
+    setOpen(!open);
+  }
 
   return (
     <>
       <div className="sf-bar">
-        <button type="button" className="sf-pill" onClick={show}>
+        <button type="button" className={`sf-pill${open ? " on" : ""}`} onClick={toggleOpen} aria-expanded={open}>
           <Icon name="filter" size={16} />{t("filters")}{picked > 0 && <span className="sf-count">{picked}</span>}
         </button>
         {groups.flatMap((g) => (value[g.key] as string[]).map((o) => (
           <button key={`${g.key}-${o}`} type="button" className="sf-chip" onClick={() => onChange(toggle(value, g.key, o))} aria-label={t("remove", { name: label(g.key, o) })}>
-            {label(g.key, o)}<Icon name="close" size={12} />
+            {g.key === "country" && <CountryFlag country={o as Country} height={13} />}{label(g.key, o)}<Icon name="close" size={12} />
           </button>
         )))}
         {end && <div className="sf-end">{end}</div>}
       </div>
 
-      {open && <div className="overlay" onClick={() => setOpen(false)} />}
-      <aside className={`sf-drawer${open ? " open" : ""}`} aria-label={t("filters")} aria-hidden={!open}>
-        <div className="sf-head">
-          <h3>{t("filters")}</h3>
-          <button type="button" className="sf-x" onClick={() => setOpen(false)} aria-label={t("close")}><Icon name="close" size={22} /></button>
-        </div>
-        <div className="sf-body">
+      {open && (
+      <section className="sf-row" aria-label={t("filters")}>
+        <div className="sf-cols">
           {groups.map((g) => {
             const n = (draft[g.key] as string[]).length;
             const shown = g.key === "city" && !moreCities ? g.options.slice(0, CITY_LIMIT) : g.options;
@@ -78,6 +81,7 @@ export default function SectionFilters({ value, onChange, items, end }: { value:
                     <label key={o} className={`sf-opt${count === 0 && !on ? " dim" : ""}`}>
                       <input type="checkbox" checked={on} onChange={() => setDraft((d) => toggle(d, g.key, o))} />
                       <span className="sf-circle" aria-hidden />
+                      {g.key === "country" && <CountryFlag country={o as Country} height={15} />}
                       {label(g.key, o)}
                       <span className="sf-n">{count}</span>
                     </label>
@@ -90,11 +94,13 @@ export default function SectionFilters({ value, onChange, items, end }: { value:
             );
           })}
         </div>
-        <div className="sf-foot">
+        <div className="sf-row-foot">
           <button type="button" className="btn ghost" onClick={() => setDraft(EMPTY_SECTION_FILTER)}>{t("reset")}</button>
+          <button type="button" className="btn ghost" onClick={() => setOpen(false)}>{t("close")}</button>
           <button type="button" className="btn" onClick={() => { onChange(draft); setOpen(false); }}>{t("showResults", { count: results })}</button>
         </div>
-      </aside>
+      </section>
+      )}
     </>
   );
 }
