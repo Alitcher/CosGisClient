@@ -24,6 +24,11 @@ const API =
  */
 export const imageRelayUrl = (src: string) => `${API}/v1/img?url=${encodeURIComponent(src)}`;
 
+/** Address search through our server (/v1/geocode), not Photon directly. Server: geocode.controller.ts. */
+export const geocodeUrl = (q: string, lat: number, lon: number) =>
+  `${API}/v1/geocode?q=${encodeURIComponent(q)}&lat=${lat}&lon=${lon}`;
+export const reverseGeocodeUrl = (lng: number, lat: number) => `${API}/v1/geocode/reverse?lat=${lat}&lon=${lng}`;
+
 /**
  * Local admin only (API on localhost): where saves go. "local" = this computer only,
  * "both" = this computer + the live site (the server mirrors writes to production, see
