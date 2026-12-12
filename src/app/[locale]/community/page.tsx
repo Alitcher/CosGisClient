@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SubmitEventDialog from "@/components/SubmitEventDialog";
+import { Link } from "@/i18n/navigation";
 import SearchBox from "@/components/SearchBox";
 import UpcomingEvents from "@/components/UpcomingEvents";
 
@@ -26,7 +26,7 @@ export default function CommunityPage() {
         <h1 className="section-title">{t("title")}</h1>
         <p className="section-desc muted">{th("communityDesc")}</p>
         <div className="page-actions">
-          <SubmitEventDialog className="btn" label={tc("submitMeetup")} kind="community" />
+          <Link className="btn" href="/events/submit?kind=community">{tc("submitMeetup")}</Link>
         </div>
         <hr className="divider" />
         <div className="search-row">

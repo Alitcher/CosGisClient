@@ -12,7 +12,6 @@ import CountryFlag from "@/components/CountryFlag";
 import SearchBox from "@/components/SearchBox";
 import ShareButton from "@/components/ShareButton";
 import { useEventStore } from "@/lib/eventsStore";
-import SubmitEventDialog from "@/components/SubmitEventDialog";
 import EventThumb from "@/components/EventThumb";
 import TransitBadges from "@/components/TransitBadges";
 import Icon from "@/components/Icon";
@@ -75,7 +74,7 @@ export default function EventsPage() {
         {/* Buttons, a line, the filters, then the search (same order on Spots / Practice) */}
         <div className="page-actions">
           <div className="flex gap-sm">
-            <SubmitEventDialog className="btn" label={tc("submitEvent")} />
+            <Link className="btn" href="/events/submit">{tc("submitEvent")}</Link>
             <Link className="btn ghost" href="/calendar">{t("calendarView")}</Link>
           </div>
         </div>
